@@ -7,13 +7,15 @@ try:sent=set(json.load(open('gonderilen.json',encoding='utf-8')))
 except FileNotFoundError:sent=set()
 when=lambda x:datetime.fromisoformat(x)
 AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split()
+EMOJI={'Oyun':'🎮','Yemek':'🍔','Market':'🛒','Makyaj ve bakım':'💄','Kurs ve kitap':'📚','Program':'💻','Sinema':'🎬','Müze':'🏛️','Etkinlik':'🎤','Dizi ve film':'📺','Müzik':'🎧'}
+def emoji(d):return '☕' if 'kahve' in d['n'].lower() and d['c']=='Yemek' else EMOJI.get(d['c'],'🎁')
 def live(d):
     if 's' in d and when(d['s'])>now:return False
     if 'e' in d and when(d['e'])<now+timedelta(hours=1):return False
     return (d.get('a') or (d.get('s','')[:10] if d['id'].startswith('epic-') else ''))>=(now-timedelta(days=2)).strftime('%Y-%m-%d') and 'gizemli oyunu' not in d['n']
 def text(d):
-    e=html.escape;L=[f"<b>{e(d['p'])} | {e(d['n'])}</b>",f"📍 {e(d['m'])}",'',e(d['k'])]
-    if d.get('g'):L.append(f"Gereken: {e(d['g'])}")
+    e=html.escape;L=[f"{emoji(d)} <b>{e(d['n'])}</b>",f"{'🎁' if d['t']=='free' else '🏷️'} <b>{e(d['p'])}</b>",f"📍 {e(d['m'])}",'',e(d['k'])]
+    if d.get('g'):L.append(f"🔑 Gereken: {e(d['g'])}")
     if 'e' in d:
         t=when(d['e']);L+=['',f"{'🗓️' if d['c']=='Etkinlik' else '⏰ Son:'} {t.day} {AY[t.month-1]} {t:%H.%M}"]
     return '\n'.join(L)
@@ -34,8 +36,8 @@ if not DRY:
     if me['username'].lower()!=bot.lower():print('UYARI: BOT_ADI ile token farklı botlara ait')
     if not u.get('can_post_messages'):sys.exit('Bot kanalda yazma izinli yönetici değil')
 for d in new:
-    k=[{'text':'Fırsata git','url':d['u']}]
-    if bot:k.append({'text':'Uygulamada aç','url':f"https://t.me/{bot}?startapp={d['id']}"})
+    k=[{'text':'👉 Fırsata git','url':d['u']}]
+    if bot:k.append({'text':'📱 Uygulamada aç','url':f"https://t.me/{bot}?startapp={d['id']}"})
     body={'chat_id':os.environ.get('KANAL','@kanal'),'text':text(d),'parse_mode':'HTML','link_preview_options':{'is_disabled':True},'reply_markup':{'inline_keyboard':[k]}}
     if DRY:print(json.dumps(body,ensure_ascii=False,indent=1));continue
     api('sendMessage',**body)
