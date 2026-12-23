@@ -10,7 +10,7 @@ AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Ara
 def live(d):
     if 's' in d and when(d['s'])>now:return False
     if 'e' in d and when(d['e'])<now+timedelta(hours=1):return False
-    return d.get('a','')>=(now-timedelta(days=2)).strftime('%Y-%m-%d') and 'gizemli oyunu' not in d['n']
+    return (d.get('a') or (d.get('s','')[:10] if d['id'].startswith('epic-') else ''))>=(now-timedelta(days=2)).strftime('%Y-%m-%d') and 'gizemli oyunu' not in d['n']
 def text(d):
     e=html.escape;L=[f"<b>{e(d['p'])} | {e(d['n'])}</b>",f"📍 {e(d['m'])}",'',e(d['k'])]
     if d.get('g'):L.append(f"Gereken: {e(d['g'])}")
