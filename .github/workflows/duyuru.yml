@@ -1,0 +1,14 @@
+name: Uygulama duyurusu gönder
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 duyuru.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          KANAL: ${{ vars.KANAL }}
+          BOT_ADI: ${{ vars.BOT_ADI }}
