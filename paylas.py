@@ -15,9 +15,13 @@ def text(d):
     e=html.escape;L=[f"<b>{e(d['p'])} | {e(d['n'])}</b>",f"📍 {e(d['m'])}",'',e(d['k'])]
     if d.get('g'):L.append(f"Gereken: {e(d['g'])}")
     if 'e' in d:
-        t=when(d['e']);L+=['',f"⏰ Son: {t.day} {AY[t.month-1]} {t:%H.%M}"]
+        t=when(d['e']);L+=['',f"{'🗓️' if d['c']=='Etkinlik' else '⏰ Son:'} {t.day} {AY[t.month-1]} {t:%H.%M}"]
     return '\n'.join(L)
-new=sorted((d for d in deals if live(d) and d['id'] not in sent),key=lambda d:({'free':0,'cond':1,'sale':2}[d['t']],d.get('e','9')))[:MAX]
+# Önce günlük Epic oyunu, sonra farklı kategorilerden: bedava olan ve erken biten öne geçer
+aday=sorted((d for d in deals if live(d) and d['id'] not in sent),key=lambda d:(not d['id'].startswith('epic-gizemli'),{'free':0,'cond':1,'sale':2}[d['t']],d.get('e','9')))
+new=[];kat=set()
+for d in aday:
+    if len(new)<MAX and d['c'] not in kat:new.append(d);kat.add(d['c'])
 bot=os.environ.get('BOT_ADI','')
 def api(m,**b):
     q=urllib.request.Request(f"https://api.telegram.org/bot{os.environ['BOT_TOKEN'].strip()}/{m}",json.dumps(b).encode(),{'Content-Type':'application/json'})

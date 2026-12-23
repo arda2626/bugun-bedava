@@ -100,9 +100,9 @@ dialog ol{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:12
 <script src="art.js"></script>
 <script>
 {
-const CHECKED='2026-12-23T17:45:00+03:00';
+const CHECKED='2026-12-23T19:18:00+03:00';
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),low=s=>s.toLocaleLowerCase('tr'),TZ='Europe/Istanbul';
-const A=window.CAT,X=window.ART,CC={Oyun:'#3d2be0',Yemek:'#f2541b',Market:'#0a8f52',Makyaj:'#d81f6e',Kurs:'#0086a8',Program:'#7a2fc2',Sinema:'#a8121f'};
+const A=window.CAT,X=window.ART,CC={Oyun:'#3d2be0',Yemek:'#f2541b',Market:'#0a8f52',Makyaj:'#d81f6e',Kurs:'#0086a8',Program:'#7a2fc2',Sinema:'#a8121f','Müze':'#8a4b12',Etkinlik:'#b5179e',Dizi:'#1b4a9c','Müzik':'#12804a'};
 const MC={'Epic Games':'#121212',Steam:'#1b4a72',PlayStation:'#0050c8',Yemeksepeti:'#d11243',Migros:'#b85a00',Gratis:'#7a2fc2','Amazon Luna':'#14506e',GOG:'#6b2fa3',Watsons:'#00757d',Vodafone:'#c4001a','Türk Telekom':'#0b4f9e','Turkcell GNÇ':'#1d4fa0',Selfy:'#5a2bb5'};
 const W=window.Telegram?.WebApp,TG=!!W?.initData,BOT=window.AYAR?.bot||'',KANAL=window.AYAR?.kanal||'',ver=v=>TG&&W.isVersionAtLeast(v),buzz=()=>{if(ver('6.1'))W.HapticFeedback.impactOccurred('light')};
 if(TG){W.ready();W.expand();if(ver('7.7'))W.disableVerticalSwipes();const th=()=>{document.documentElement.dataset.theme=W.colorScheme;if(ver('6.1')){const c=W.colorScheme==='dark'?'#111111':'#ffffff';W.setHeaderColor(c);W.setBackgroundColor(c)}};th();W.onEvent('themeChanged',th)}
@@ -141,7 +141,7 @@ const off=d=>{if(d.t==='free')return 100;const m=(d.p+' '+d.k).match(/%(\d+)/);i
 const ints=()=>`<div class="ints">${[...new Set(D.map(d=>d.c))].map(c=>`<button data-int="${E(c)}" aria-pressed="${st.int.includes(c)}">${E(c)}</button>`).join('')}</div>`;
 const groups=()=>{const g=new Map;for(const d of mine().filter(d=>d.e||d.nd).sort(byEnd))g.set(d.m,[...(g.get(d.m)||[]),d]);return [...g].map(([m,l])=>[m,l.slice(0,8)]).sort((a,b)=>a[1].every(d=>st.seen[d.id])-b[1].every(d=>st.seen[d.id]))};
 const V={
-kesfet(){rh=null;const w=live().filter(d=>st.fav[d.id]&&!st.got[d.id]&&hot(d)&&!soon(d)),L=mine().sort(byEnd),seen=new Set,pick=[...L.filter(d=>d.t==='free'&&d.e)];pick.forEach(d=>seen.add(d.m));
+kesfet(){rh=null;const w=live().filter(d=>st.fav[d.id]&&!st.got[d.id]&&hot(d)&&!soon(d)),L=mine().sort(byEnd),seen=new Set,pick=L.filter(d=>d.t==='free'&&d.e).slice(0,6);pick.forEach(d=>seen.add(d.m));
  for(const d of [...L.filter(d=>d.t==='cond'),...L.filter(d=>d.t==='sale')].sort((a,b)=>liked(a)-liked(b)))if(!seen.has(d.m)&&pick.length<7){seen.add(d.m);pick.push(d)}
  const cats=[...new Set(D.map(d=>d.c))],stale=Date.now()-ms(CHECKED)>1728e5;
  return `<div class="bar pad"><div><h1>Bugün Bedava</h1><p>${stale?'Liste güncel olmayabilir. Son kontrol '+fmt(CHECKED,{day:'numeric',month:'long'}):fmt(Date.now(),{day:'numeric',month:'long',weekday:'long'})}</p></div><button class="pill" data-tab="benim">${money()}</button></div>
@@ -177,8 +177,8 @@ function draw(){const t=tab(),same=t===last,pos={};if(same)document.querySelecto
  document.querySelectorAll('#nav a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('nav').style.setProperty('--i',Object.keys(V).indexOf(t));
  if(!same){if(last)scrollTo({top:0,behavior:'instant'});last=t}
  const c=$('car');if(c){const dot=()=>{const w=c.firstElementChild?.offsetWidth+12,i=c.scrollLeft+c.clientWidth>=c.scrollWidth-4?c.children.length-1:Math.round(c.scrollLeft/w);document.querySelectorAll('.dots i').forEach((x,j)=>x.classList.toggle('on',i===j))};c.addEventListener('scroll',dot,{passive:true});dot()}}
-const EM={Oyun:'🎮',Yemek:'🍔',Market:'🛒',Makyaj:'💄',Kurs:'📚',Program:'💻',Sinema:'🎬'};
-function tweet(d){const son=soon(d)?'⏳ Açılış: '+fmt(d.s,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):d.e?'⏰ Son: '+fmt(d.e,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'',
+const EM={Oyun:'🎮',Yemek:'🍔',Market:'🛒',Makyaj:'💄',Kurs:'📚',Program:'💻',Sinema:'🎬','Müze':'🏛️',Etkinlik:'🎤',Dizi:'📺','Müzik':'🎧'};
+function tweet(d){const son=soon(d)?'⏳ Açılış: '+fmt(d.s,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):d.e?(d.c==='Etkinlik'?'🗓️ ':'⏰ Son: ')+fmt(d.e,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'',
  bas=`${EM[c1(d.c)]||'🎁'} ${d.n}${d.n.includes(d.p)?'':': '+d.p}\n📍 ${d.m}`,alt=(d.g?`\nGereken: ${d.g}`:'')+(son?'\n'+son:'')+(KANAL?`\n\nHer gün yeni fırsatlar: https://t.me/${KANAL}`:'');
  const yer=262-bas.length-alt.length,k=d.k.length<=yer?d.k:(d.k.match(/^.*?\.(?= |$)/)||[''])[0];return bas+(k&&k.length<=yer?'\n\n'+k:'')+alt}
 function sheet(){const d=D.find(x=>x.id===cur);if(!d)return;const g=!!st.got[d.id];
