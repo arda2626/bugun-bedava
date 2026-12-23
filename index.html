@@ -178,9 +178,11 @@ function draw(){const t=tab(),same=t===last,pos={};if(same)document.querySelecto
  if(!same){if(last)scrollTo({top:0,behavior:'instant'});last=t}
  const c=$('car');if(c){const dot=()=>{const w=c.firstElementChild?.offsetWidth+12,i=c.scrollLeft+c.clientWidth>=c.scrollWidth-4?c.children.length-1:Math.round(c.scrollLeft/w);document.querySelectorAll('.dots i').forEach((x,j)=>x.classList.toggle('on',i===j))};c.addEventListener('scroll',dot,{passive:true});dot()}}
 const EM={Oyun:'🎮',Yemek:'🍔',Market:'🛒',Makyaj:'💄',Kurs:'📚',Program:'💻',Sinema:'🎬','Müze':'🏛️',Etkinlik:'🎤',Dizi:'📺','Müzik':'🎧'};
+const HT={Oyun:'ücretsizoyun',Yemek:'yemekkuponu',Market:'marketindirimi',Makyaj:'makyajindirimi',Kurs:'ücretsizeğitim',Program:'ücretsizprogram',Sinema:'sinemabileti','Müze':'ücretsizmüze',Etkinlik:'ücretsizetkinlik',Dizi:'dizifilm','Müzik':'müzik'};
+const tags=d=>{const k=c1(d.c),c=k==='Oyun'&&d.t==='sale'?'oyunindirimi':k==='Yemek'&&low(d.n).includes('kahve')?'kahve':HT[k];return [...new Set(['BugünBedava',c,d.m.replace(/[^\p{L}\p{N}]/gu,'')])].filter(Boolean).map(x=>'#'+x).join(' ')};
 function tweet(d){const son=soon(d)?'⏳ Açılış: '+fmt(d.s,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):d.e?(d.c==='Etkinlik'?'🗓️ ':'⏰ Son: ')+fmt(d.e,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'',
- bas=`${EM[c1(d.c)]||'🎁'} ${d.n}${d.n.includes(d.p)?'':': '+d.p}\n📍 ${d.m}`,alt=(d.g?`\nGereken: ${d.g}`:'')+(son?'\n'+son:'')+(KANAL?`\n\nHer gün yeni fırsatlar: https://t.me/${KANAL}`:'');
- const yer=262-bas.length-alt.length,k=d.k.length<=yer?d.k:(d.k.match(/^.*?\.(?= |$)/)||[''])[0];return bas+(k&&k.length<=yer?'\n\n'+k:'')+alt}
+ bas=`${EM[c1(d.c)]||'🎁'} ${d.n}${d.n.includes(d.p)?'':': '+d.p}\n📍 ${d.m}`,alt=(d.g?`\nGereken: ${d.g}`:'')+(son?'\n'+son:'')+(KANAL?`\n\nHer gün yeni fırsatlar: https://t.me/${KANAL}`:'')+'\n\n'+tags(d);
+ const yer=272-bas.length-alt.length,k=d.k.length<=yer?d.k:(d.k.match(/^.*?\.(?= |$)/)||[''])[0];return bas+(k&&k.length<=yer?'\n\n'+k:'')+alt}
 function sheet(){const d=D.find(x=>x.id===cur);if(!d)return;const g=!!st.got[d.id];
  $('dlg').innerHTML=`<div class="art ${E(d.t)}" style="--c:${col(d)}">${pic(d)}<button id="cl">Kapat</button><p class="big" ${d.p.length>8?'style="font-size:31px"':''}>${E(d.p)}${d.w?`<s>${E(d.w)}</s>`:''}</p></div><div class="in">${shop(d.m)}<h2 id="dt">${E(d.n)}</h2><p>${E(d.k)}</p>
  <div class="facts"><div><small>${soon(d)?'Açılış':'Süre'}</small><span data-w="${E(d.id)}">${when(d)}</span></div><div><small>Son gün</small>${d.e?fmt(d.e,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):d.nd?'Belirtilmemiş':'Yok'}</div>${d.g?`<div><small>Gereken</small>${E(d.g)}</div>`:''}${d.pl?`<div><small>Tür</small>${E(d.pl)}</div>`:''}</div>
