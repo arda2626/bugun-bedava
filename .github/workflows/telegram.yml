@@ -1,0 +1,27 @@
+name: Telegram kanalına gönder
+on:
+  push:
+    branches: [main]
+    paths: [deals.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: telegram
+jobs:
+  gonder:
+    if: ${{ vars.KANAL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 paylas.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          KANAL: ${{ vars.KANAL }}
+          BOT_ADI: ${{ vars.BOT_ADI }}
+      - if: always()
+        run: |
+          [ -f gonderilen.json ] || exit 0
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add gonderilen.json
+          git diff --cached --quiet || { git commit -m "Gönderilenler"; git push; }
